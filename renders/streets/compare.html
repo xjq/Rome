@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>街区改造前后 · ROMA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1120px);background:#141615;color:#f5efdf;font:15px/1.6 'Microsoft YaHei UI',sans-serif;color-scheme:dark}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 18px;border-bottom:1px solid #3d3d37}
+strong{font:23px Georgia,serif;letter-spacing:.19em;color:#ebca90}
+a{color:#ebca90;text-decoration:none}
+header div{gap:20px}
+#cycles,#history{row-gap:10px}
+#cycles button{padding:6px 12px}
+[hidden]{display:none!important}
+figure.native{aspect-ratio:16/9;width:min(100%,122vh)}
+h1{font:normal clamp(23px,3vw,34px) SimSun,serif;margin:0}
+nav{margin:22px 0;flex-wrap:wrap}
+div{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:none;border:1px solid #4b4a43;border-radius:24px;padding:6px 15px;cursor:pointer}
+button[aria-pressed=true]{color:#171611;background:#ebca90;border-color:transparent}
+figure{position:relative;margin:0 auto;width:min(100%,117vh);aspect-ratio:900/528;overflow:hidden;border-radius:6px;background:#282924;--cut:50%}
+img,input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#past{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+span{position:absolute;top:14px;padding:4px 12px;background:#100f0dd1;border-radius:4px;font-size:13px}
+span:first-of-type{left:14px}span:last-of-type{right:14px}
+i{position:absolute;left:var(--cut);height:100%;width:2px;transform:translateX(-50%);background:#faf4e4;box-shadow:0 0 6px #0009}
+i:before{content:'‹  ›';font:25px Georgia;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#181814da;border:1px solid;color:white}
+input{cursor:ew-resize;opacity:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #ebca90;outline-offset:3px}
+footer{color:#c2bcaf;font-size:13px;flex-wrap:wrap;margin:16px 0 30px}
+@media(max-width:560px){button{font-size:13px;padding:6px 9px}nav{margin:16px 0}span{top:7px}footer{gap:6px}header div{gap:10px;font-size:12px}strong{font-size:17px}#caption{display:block}#caption a{display:inline-block;margin:8px 14px 0 0}#caption a:first-child{clear:left}#caption:has(a){display:grid;grid-template-columns:auto auto}#caption a:first-child{grid-column:1}}
+</style>
+<header><strong>ROMA</strong><div><a id="detail" href="#detail-vendor">街面精修</a><a id="mode" href="#cycles-east">复原与遗迹</a><a id="visit" href="/">进入三维街巷 ↗</a></div></header>
+<nav aria-label="选择对照机位">
+  <h1>街区改造前后</h1>
+  <div id="history">
+    <button data-view="roofs">街坊鸟瞰</button><button data-view="east">东街</button>
+    <button data-view="court">屋顶与内院</button><button data-view="ring">斗兽场周边</button>
+  </div>
+  <div id="cycles" hidden>
+    <button data-view="cycles-east">东街</button><button data-view="cycles-market">市集</button>
+    <button data-view="cycles-lane">窄巷</button><button data-view="cycles-climb">上坡路</button>
+    <button data-view="cycles-terraces">屋顶</button><button data-view="cycles-roofs">鸟瞰</button>
+    <button data-view="cycles-vendor">果摊</button><button data-view="cycles-windows">木窗</button>
+    <button data-view="cycles-tiles">陶瓦</button>
+  </div>
+  <div id="closeups" hidden>
+    <button data-view="detail-vendor">陶壶与果摊</button><button data-view="detail-windows">木窗与拱廊</button>
+    <button data-view="detail-tiles">陶瓦与屋脊</button>
+  </div>
+</nav>
+<figure>
+  <img id="now" alt="新版街区"><img id="past" alt="旧版街区">
+  <span id="left">改造前</span><span id="right">改造后</span><i></i>
+  <input type="range" aria-label="改造前画面占比" value="50">
+</figure>
+<footer><div>拖动分隔线或使用方向键查看变化</div><div id="caption"></div></footer>
+<script>
+const select=s=>document.querySelector(s)
+const buttons=[...document.querySelectorAll('button')]
+const slider=select('input')
+slider.oninput=()=>{
+  select('figure').style.setProperty('--cut',slider.value+'%')
+  select('#left').hidden=slider.value<15
+  select('#right').hidden=slider.value>85
+}
+for(const button of buttons)button.onclick=()=>location.hash=button.dataset.view
+function show(){
+  const active=buttons.find(b=>b.dataset.view===location.hash.slice(1))||buttons[0]
+  for(const button of buttons)button.setAttribute('aria-pressed',button===active)
+  const detail=active.dataset.view.startsWith('detail-')
+  const native=detail||active.dataset.view.startsWith('cycles-')
+  const key=active.dataset.view.replace(/^(cycles|detail)-/,'')
+  const camera=key[0].toUpperCase()+key.slice(1)+'.streets-Roma-'
+  select('#history').hidden=native
+  select('#cycles').hidden=!native||detail
+  select('#closeups').hidden=!detail
+  select('figure').classList.toggle('native',native)
+  select('h1').textContent=detail?'街面精修前后':native?'复原与遗迹':'街区改造前后'
+  document.title=select('h1').textContent+' · ROMA'
+  const main=({court:'terraces',ring:'roofs'}[key]||key)
+  const street=['roofs','terraces','tiles'].includes(main)?'#roofs':'#east'
+  const target=['roofs','terraces','tiles'].includes(main)?'tiles':['lane','east','climb','windows'].includes(main)?'windows':'vendor'
+  select('#detail').textContent=detail?'街区改造':'街面精修'
+  select('#detail').href=detail?street:'#detail-'+target
+  select('#mode').textContent=native&&!detail?'街区改造':'复原与遗迹'
+  select('#mode').href=native&&!detail?street:'#cycles-'+main
+  select('#now').src=detail?camera+'restored.png':native?camera+'ruins.png':'after-'+key+'.jpg'
+  select('#past').src=detail?camera+'previous.png':native?camera+'restored.png':'before-'+key+'.jpg'
+  select('#past').alt=select('#left').textContent=detail?'精修前':native?'帝国复原':'改造前'
+  select('#now').alt=select('#right').textContent=detail?'精修后':native?'遗迹示意':'改造后'
+  slider.setAttribute('aria-label',select('#past').alt+'画面占比')
+  const caption=select('#caption')
+  caption.textContent=native?'推定街区 · Blender Cycles':'同机位截图 · 帝国复原 · Three.js'
+  if(native){
+    for(const img of [select('#past'),select('#now')]){
+      const link=document.createElement('a')
+      link.href=img.src
+      link.textContent=img.alt+'原图 ↗'
+      link.target='_blank'
+      link.rel='noopener'
+      caption.append(link)
+    }
+  }
+  const base=location.protocol==='file:'?'http://127.0.0.1:5180':''
+  select('#visit').href=base+'/?site=streets&era=restored&view='+main
+}
+window.onhashchange=show
+show()
+</script>
+</html>

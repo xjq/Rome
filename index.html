@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#191c1b">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <title>ROMA · 古罗马漫游</title>
+</head>
+<body>
+<canvas id="world" aria-label="古罗马三维城市场景，可用鼠标拖动与键盘漫游"></canvas>
+<div id="hud">
+  <header>
+    <div class="brand"><img src="/mark.svg" alt=""><div><b>ROMA</b><small>古罗马漫游</small></div></div>
+    <nav class="switch glass" aria-label="建筑形态">
+      <button data-era="restored" aria-pressed="true"><i data-lucide="landmark"></i>帝国复原</button>
+      <button data-era="ruins" aria-pressed="false"><i data-lucide="columns-3"></i>现存遗迹</button>
+    </nav>
+    <div class="utilities">
+      <button class="glass" id="streets" title="街巷漫游"><i data-lucide="store"></i><span>街巷</span></button>
+      <button class="round glass" id="sun" title="光照与时间"><i data-lucide="sun"></i></button>
+      <button class="round glass" id="camera" title="机位与拍摄"><i data-lucide="camera"></i></button>
+      <button class="round glass" id="help" title="操作指南"><i data-lucide="circle-help"></i></button>
+      <button class="round glass" id="full" title="全屏"><i data-lucide="maximize"></i></button>
+      <button class="glass" id="vr" hidden>进入 VR</button>
+    </div>
+  </header>
+  <footer>
+    <div class="place">
+      <div id="identity">
+        <div class="date"><span></span><time></time></div>
+        <div class="name"><h1></h1><button id="about" title="地标详情"><i data-lucide="info"></i></button><button id="ambience" title="浴场环境声 · M" aria-label="浴场环境声" aria-pressed="false" hidden><i data-lucide="volume-x"></i></button></div>
+        <div id="latin"></div>
+      </div>
+      <div class="guide">
+        <span><i data-lucide="mouse"></i>拖动环视</span>
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>移动</span>
+        <span><kbd>Q</kbd><kbd>E</kbd>升降</span>
+      </div>
+    </div>
+    <nav id="gallery" aria-label="地标导航">
+      <button id="atlas" class="glass"><i data-lucide="map"></i>城市地图</button>
+      <button class="arrow" id="prev" title="上一处地标"><i data-lucide="chevron-left"></i></button>
+      <div id="rail"></div>
+      <button class="arrow" id="next" title="下一处地标"><i data-lucide="chevron-right"></i></button>
+    </nav>
+  </footer>
+  <button class="compass" title="回到当前地标默认机位" id="reset"><div id="dial"><b>N</b><svg viewBox="0 0 56 56"><path d="M28 10L21 34L28 29L35 34Z" fill="#f1c887"/><path d="M28 46L21 34L28 29L35 34Z" fill="#fffae8"/></svg></div></button>
+  <section id="panel" class="glass" hidden><div class="panelhead"><h2></h2><button id="close" title="关闭"><i data-lucide="x"></i></button></div><div id="body"></div></section>
+  <div id="stick"><div></div></div>
+  <div id="lift"><button data-move="KeyE"><i data-lucide="chevron-up"></i></button><button data-move="KeyQ"><i data-lucide="chevron-down"></i></button></div>
+</div>
+<button id="reveal" class="glass" hidden>显示界面</button>
+<div id="busy"><img src="/mark.svg" alt=""><strong>ROMA</strong><small>正在载入罗马城</small><progress></progress></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

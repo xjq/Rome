@@ -1,0 +1,42 @@
+[
+  {
+    "skin": "middleage_caucasian_male",
+    "hair": "short02",
+    "female": false
+  },
+  {
+    "skin": "young_caucasian_female",
+    "hair": "braid01",
+    "female": true
+  },
+  {
+    "skin": "young_african_male",
+    "hair": "afro01",
+    "female": false
+  },
+  {
+    "skin": "old_caucasian_male",
+    "hair": "short03",
+    "female": false
+  },
+  {
+    "skin": "young_caucasian_male",
+    "hair": "short04",
+    "female": false
+  },
+  {
+    "skin": "middleage_caucasian_female",
+    "hair": "bob02",
+    "female": true
+  },
+  {
+    "skin": "young_african_female",
+    "hair": "braid01",
+    "female": true
+  },
+  {
+    "skin": "middleage_caucasian_male",
+    "hair": "short02",
+    "female": false
+  }
+]

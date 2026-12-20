@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斗兽场 · 同机位对照</title>
+<style>
+:root{color-scheme:dark;--ink:#f3ebda;--gold:#e8c682;--edge:clamp(15px,3.6vw,64px);--line:#ebe3d72d}
+*{box-sizing:border-box}
+body{margin:0;background:#121312;color:var(--ink);font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+header,footer,.tools,.title,nav{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+h1{margin:0;font:normal clamp(20px,2vw,30px) Georgia,"Songti SC",SimSun,serif;letter-spacing:.08em}
+header{padding:21px var(--edge)}
+.mark{font:18px Georgia,serif;color:var(--gold);letter-spacing:5px;border-right:1px solid var(--line);margin-right:20px;padding-right:17px}
+a,button{background:none;border:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;padding:0}
+.tools{gap:8px}
+.tools a,.tools button{font-size:13px;border:1px solid var(--line);border-radius:30px;padding:8px 16px;white-space:nowrap}
+.tools a:hover,.tools button:hover,button:hover{color:var(--gold)}
+main{width:min(100% - 2*var(--edge),max(58vw,(100dvh - 260px)*16/9),1920px);margin:auto}
+#frame{--split:52%;position:relative;isolation:isolate;overflow:hidden;border-radius:5px;background:#222;aspect-ratio:16/9;touch-action:none;cursor:ew-resize;user-select:none}
+#frame:fullscreen{display:flex;align-items:center;background:black}
+#frame:fullscreen img{object-fit:contain}
+#frame img,#slide{position:absolute;width:100%;height:100%;inset:0;display:block;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#slide{pointer-events:auto;opacity:0;margin:0;cursor:inherit;touch-action:none}
+#frame:focus-within{outline:1px solid var(--gold);outline-offset:2px}
+.handle{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fffdf0d9;box-shadow:0 0 8px #0006;pointer-events:none}
+.handle b{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);display:grid;place-content:center;width:43px;height:43px;border-radius:50%;background:#181715b8;border:2px solid #fff;color:#fff;font:24px Georgia}
+.tag{position:absolute;top:18px;background:#191715ad;color:#fffbef;padding:7px 15px;border-radius:24px;font-size:13px;letter-spacing:.12em;pointer-events:none}
+.tag.a{left:18px}.tag.b{right:18px}
+footer{padding:16px 0 14px}
+#num{font:16px Georgia;letter-spacing:.06em;color:var(--gold);margin-right:16px}
+#name{font-size:18px}
+#hint{color:#bdb9af;font-size:13px}
+nav{gap:7px;overflow:auto;scrollbar-width:thin;padding:0 0 14px;scrollbar-color:#504839 #1110}
+nav button{position:relative;flex:1 0 81px;aspect-ratio:16/10;border:2px solid transparent;border-radius:4px;overflow:hidden}
+nav img{display:block;width:100%;height:100%;object-fit:cover}
+nav span{position:absolute;inset:auto 0 0;padding:21px 5px 6px;background:linear-gradient(transparent,#000d);text-align:left;font-size:11px}
+nav [aria-current=true]{border-color:var(--gold);color:var(--gold)}
+p{margin:0 0 18px;color:#aaa69a;font-size:13px;line-height:1.8}
+p a{color:var(--gold)}
+@media(max-width:760px){.mark,#hint,#full{display:none}main{width:calc(100% - 24px)}.tools a{font-size:12px;padding:6px 10px}.tag{top:9px;font-size:11px;padding:4px 9px}.tag.a{left:10px}.tag.b{right:10px}#name{font-size:16px}header{gap:4px;flex-wrap:wrap}h1{font-size:18px}.handle b{width:32px;height:32px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{width:100%;aspect-ratio:1.55}}
+</style>
+</head>
+<body>
+<header>
+ <div class="title"><span class="mark">ROMA</span><h1>斗兽场 · 同机位对照</h1></div>
+ <div class="tools"><button id="full">全屏</button><a id="live">进入三维漫游 ↗</a></div>
+</header>
+<main>
+ <div id="frame">
+  <img alt="现存遗迹模型" id="right"><img alt="古代复原模型" id="left">
+  <span class="tag a">推定复原</span><span class="tag b">遗迹</span>
+  <div class="handle"><b>‹ ›</b></div><input id="slide" type="range" min="0" max="100" value="52" aria-label="复原图显示比例">
+ </div>
+ <footer><div class="title"><span id="num"></span><strong id="name"></strong></div><span id="hint">拖动分隔线对照细节　·　按 ← → 切换机位</span></footer>
+ <nav aria-label="斗兽场机位"></nav>
+ <p><span id="caption"></span>　<a id="orig" target="_blank">复原原图 ↗</a>　<a id="today" target="_blank">遗迹原图 ↗</a></p>
+</main>
+<script>
+const requested=new URLSearchParams(location.search).get('site')
+const site=['pantheon','forum','baths'].includes(requested)?requested:'colosseum'
+const temple=site==='pantheon',forum=site==='forum'
+const baths=site==='baths'
+const shots=baths?[
+ ['view','浴场全景','主楼两侧为对称的练身场，热浴穹厅朝向西南。外围花园与屋面按类型推演。'],
+ ['close','露天泳池','露天池按约 50 × 22 米布局，水面前方是两层雕像壁龛和花岗岩柱。'],
+ ['inside','冷浴大厅','冷浴大厅采用三跨交叉拱顶与八根巨柱。中央喷泉和四周冷水池之间留有连续通道。'],
+ ['lockers','更衣室','储物壁格、叠放的织物与油罐是对使用情景的推演。'],
+ ['gym','练身场','柱廊环绕露天沙地，廊边铺设以海豚为主题的马赛克。'],
+ ['warm','温浴室','两个温浴池夹在通往热浴穹厅的轴线两侧。'],
+ ['hot','热浴穹厅','直径约 36 米的圆厅内有七个侧池。穹顶花纹、中央池和窗格采用推定形制。'],
+ ['steam','发汗室','圆形小室的环状座席和火盆为示意，位置及细节未得到逐项考证。'],
+ ['furnace','地下炉廊','沿地下拱廊看炉膛、输水管、锅炉和储柴。照明为拍摄设置。'],
+ ['hypocaust','架空地暖','视线位于楼板与砖柱之间，沿墙能看到陶质烟道。柱距、砖层、检修空间为推定。'],
+ ['library','花园藏卷室','沿墙设置双层藏卷格与阅读长桌，表现外围文化设施。'],
+ ['oil','刮身器','弧形金属刮槽与油罐、毛巾同置。遗迹版仅留局部马赛克和破碎石材。'],
+ ['service','侍浴与香油','冷浴大厅西侧，两位侍浴员递上浴巾和香油。人物、服饰和服务场景均为艺术推演。']
+]:forum?[
+ ['view','广场鸟瞰','从卡庇托利山一侧望向东南。两座巴西利卡之间留出集会空间。'],
+ ['close','广场西望','演讲台后是档案馆与神庙群。福卡斯柱只出现在遗迹版。'],
+ ['inside','广场东望','南缘的七座纪念柱台通向凯撒神庙。铜像的姿态和材质为推定。'],
+ ['rostra','演讲台','船首装饰面向公众一侧。五柱纪念群、雕像和听众按场景推演。'],
+ ['sacra','圣道商铺','沿埃米利亚巴西利卡看店面、遮棚、货品和路缘排水沟。'],
+ ['julia','尤利亚拱廊','站在南侧巴西利卡一层，透过成排券拱回望广场。'],
+ ['senate','元老院','屋脊、前廊、装饰与雕塑为推定。遗迹版保留现存砖墙主体。'],
+ ['castor','双子神庙','高台上的科林斯柱廊在遗迹版仅剩三根完整立柱。'],
+ ['vestals','维斯塔庭院','从西入口沿水池中轴东望。柱廊旁的雕像使用替身，庭院绿化为示意。'],
+ ['vesta','维斯塔圆庙','圆庙由环形台基、外柱廊和内墙组成，屋顶通风口采用一种推定形态。'],
+ ['via','圣道东段','沿逐渐抬高的圣道望向罗穆卢斯神庙的穹顶与门廊。']
+]:temple?[
+ ['inside','圆厅全景','入口正对主后殿。左侧采用推定陈设，右侧表现改作教堂后的主要空间。'],
+ ['oculus','天窗','五圈各 28 个藻井。最上圈以三层退台过渡到天窗外的素面。'],
+ ['marble','彩石拼花','从圆厅回望北门。日照穿过开敞的天窗，地坪以方格和圆盘交替铺砌。'],
+ ['chapel','主后殿','主祭坛、十字架和唱诗席为简化构件。神龛中的雕像借用其他作品表现尺度。'],
+ ['altar','主像与祭坛','同一条轴线上的古代主像与现存教堂祭坛。主像为造型替身，圣像以浅浮雕示意。'],
+ ['doors','青铜门','两扇青铜门向内开启，上方保留透光格栅。'],
+ ['portico','列柱厅','八根前柱和两排各四根后柱围出三条通道。'],
+ ['cornice','柱头铭文','近看科林斯柱头与两期铭文。第二道修缮铭文为节录。'],
+ ['close','北立面','复原山花的花环、绶带图案是对失落铜饰的一种设想。'],
+ ['arches','卸荷拱','鼓座外墙保留砖砌卸荷拱。复原版的外墙覆面为推定。'],
+ ['view','屋顶与前庭','古代前庭和铜屋面与现存主体对照。附属街区为示意。']
+]:[
+ ['close','北侧外墙','三道拱廊依次采用塔司干式、爱奥尼式和科林斯式。'],
+ ['keystone','LII 号拱门','观察券石接缝和柱鼓的孔洞。磨损位置依据照片特征推定。'],
+ ['sculpture','二层拱间','人物取自其他雕塑的扫描件，用来表现衣褶与尺度。原雕像的身份和姿态已失考。'],
+ ['capital','科林斯柱头','叶饰、螺卷与檐部齿饰为参数化雕刻。'],
+ ['arcade','底层环廊','光线从外圈穿入筒拱下方。'],
+ ['inside','竞技场内景','遗迹中暴露的放射状砖墙曾支撑成排座席。'],
+ ['seats','大理石座席','可见阶梯、分区通道和局部保存或后期重建的座席。'],
+ ['arena','竞技场俯瞰','左侧为覆沙的木平台，右侧为暴露的地下结构和局部现代平台。'],
+ ['hypogeum','地下中央通道','中央通道连接两侧廊道，复原场景的灯具与光色为拍摄设置。'],
+ ['winch','升降机侧廊','绞盘和升降平台参照塞维鲁时期的设备布置，具体构造为推定。'],
+ ['view','城市全景','外环南侧坍塌后，原柱墩的位置以铺地标出。周围城市为简化场景。']
+]
+const $=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+if(temple||forum||baths){
+  const label=baths?'卡拉卡拉浴场':temple?'万神殿':'古罗马广场'
+  document.title=document.querySelector('h1').textContent=label+' · 同机位对照'
+  nav.setAttribute('aria-label',label+'机位')
+}
+if(temple){
+  document.querySelector('.tag.b').textContent='现存形态'
+  $('today').textContent='现存原图 ↗'
+}
+const dir=site==='colosseum'?'':site+'/'
+const file=(key,era)=>dir+(key==='view'&&!dir?'':key[0].toUpperCase()+key.slice(1)+'.')+site+'-Roma-'+era+'.png'
+let selected=0
+function choose(n) {
+ selected=(n+shots.length)%shots.length
+ const [key,name,note]=shots[selected]
+ $('left').src=$('orig').href=file(key,'restored')
+ $('right').src=$('today').href=file(key,'ruins')
+ $('num').textContent=String(selected+1).padStart(2,'0')+' / '+shots.length
+ $('name').textContent=name
+ $('caption').textContent='Blender Cycles 渲染 · '+(dir?'1920 × 1080':'2304 × 1296')+'　'+note
+ $('live').href=(location.protocol==='file:'?'http://127.0.0.1:5180':'')+'/?site='+site+'&era=restored&view='+key
+ for(const [j,b] of [...nav.children].entries())b.setAttribute('aria-current',j===selected)
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=nav.children[selected].offsetLeft-nav.offsetLeft-nav.clientWidth/2+54
+ if(location.hash.slice(1)!==key)history.replaceState(null,'','#'+key)
+}
+shots.forEach(([key,name],i)=>{
+ const b=document.createElement('button')
+ const pic=document.createElement('img')
+ pic.alt=''
+ pic.src=(dir||'thumbs/')+key+'.webp'
+ const title=document.createElement('span')
+ title.textContent=name
+ b.append(pic,title)
+ b.onclick=()=>choose(i)
+ nav.append(b)
+})
+const update=()=>choose(Math.max(0,shots.findIndex(s=>s[0]===location.hash.slice(1))))
+window.onhashchange=update
+update()
+$('slide').oninput=e=>$('frame').style.setProperty('--split',e.target.value+'%')
+$('full').onclick=()=>$('frame').requestFullscreen()
+window.onkeydown=e=>{
+ if(e.target===$('slide'))return
+ if(e.key==='ArrowRight')choose(selected+1)
+ if(e.key==='ArrowLeft')choose(selected-1)
+}
+</script>
+</body>
+</html>

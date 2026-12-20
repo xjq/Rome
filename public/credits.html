@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROMA · 数据和复原说明</title>
+<style>
+body{background:#1b1f20;color:#ece8df;font:16px/1.9 system-ui,sans-serif;max-width:45em;margin:6vh auto;padding:1em 2em 6em}h1,h2{font-family:Georgia,SimSun,serif;color:#ffdfa8}h1{letter-spacing:.12em}h2{margin-top:1.8em;font-size:1.3em}a{color:#edc88e}
+</style>
+<article>
+<h1>ROMA</h1>
+<h2>两个时间视图</h2>
+<p>帝国复原以公元 320 年前后为共同背景，基于公开尺寸、建筑类型与遗址平面推定。现存遗迹展示今天保存下来的部分结构，包含圣天使堡等在中世纪以后改造过的建筑。视图省略现代街区，不能用于测绘。雕塑、装饰、缺失体量、植被与居民均为示意。</p>
+<p>罗马、蒂沃利和古奥斯提亚是三个独立的建模区。古代路网、台伯河、城墙和一般住宅使用推定布局。斯坦福大学的<a href="https://formaurbis.stanford.edu/">古罗马大理石地图项目</a>介绍了古代城市平面史料的残缺程度。</p>
+<h2>地标和遗迹轮廓</h2>
+<p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。所用地图数据遵循 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。可下载<a href="/survey.geojson">筛选后的遗迹轮廓</a>与<a href="/sites.json">地标锚点</a>。线段对应地图记录，一座建筑可能有多条线段。缺乏标高的墙段使用估计高度。</p>
+<h2>地形与材质</h2>
+<p>Mapzen Terrain Tiles，<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">数据署名</a>。Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. 地形经过重采样、平滑和局部整平。</p>
+<p>天空与表面纹理来自 <a href="https://polyhaven.com/about-contact">Poly Haven</a>，采用 CC0。<a href="/maps/sources.json">通用材质</a> · <a href="/maps/street-sources.json">街巷、墙面和屋瓦</a>。</p>
+<h2>街巷与民居</h2>
+<p>近景居民使用 <a href="https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md">MakeHuman 的 CC0 基础网格和形态数据</a>以及<a href="https://static.makehumancommunity.org/assets/assetpacks/">官方 CC0 系统素材包</a>中的皮肤、眼睛、眉毛和头发。项目重新制作姿势、衣物和鞋履。人物均属虚构，穿着、配色和发型按场景推定。<a href="/maps/citizens/sources.json">人物素材清单</a>。</p>
+<p>连续街面和巷口汇入小广场的布局借鉴<a href="https://whc.unesco.org/en/list/717">锡耶纳历史中心</a>。商铺、庭院和阳台参考古奥斯提亚的<a href="https://www.ostia-antica.org/regio1/9/9-3.htm">庭院住宅</a>与<a href="https://www.ostia-antica.org/regio1/6/6-2.htm">公寓</a>。路缘与过街踏石参考<a href="https://pompeiisites.org/wp-content/uploads/Pompei-ITA-LR-link.pdf#page=78">庞贝街景</a>。罗马城内的小巷和普通住宅由程序推演，两种形态均包含推测成分，住宅残墙也不能据此定位现存遗址。</p>
+<h2>卡拉卡拉浴场的复原依据</h2>
+<p>建筑中轴、双翼和地下廊道参考<a href="https://soprintendenzaspecialeroma.it/luoghi/terme-di-caracalla/">罗马特别文物监管局的遗址介绍</a>与<a href="https://soprintendenzaspecialeroma.it/wp-content/uploads/2025/10/Ca_St-Caracalla-allo-SpecchioDef.pdf#page=9">地下设施说明</a>，池体尺度与数量参考<a href="https://colosseo.it/sito/wp-content/uploads/2026/01/20_Mirella_Serlorenzi-1.pdf">Serlorenzi 等的保护工作报告</a>。轮廓和相对位置参考 OpenStreetMap。马赛克为程序绘制的海豚、波纹和花结，雕像沿用 Three D Scans 造型替身。色彩、家具、地下供暖局部构造、活动人群为推演。网页环境声由 Web Audio 合成。</p>
+<h2>古罗马广场的复原依据</h2>
+<p>主体建筑与圣道的关系参考<a href="https://colosseo.it/en/area/the-roman-forum/">罗马斗兽场考古公园的广场导览</a>、<a href="https://colosseo.it/en/marvels/temple-of-vesta-and-vestal-house-atrium-vestae/">维斯塔圆庙与庭院</a>以及 Platner 和 Ashby 的<a href="https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP%2A/Basilica_Julia.html">尤利亚巴西利卡</a>、<a href="https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP%2A/Basilica_Aemilia.html">埃米利亚巴西利卡</a>条目。现址轮廓参照 OpenStreetMap。东侧纪念柱列、北侧附属廊屋、店铺陈设、人物活动及绿化为推定，雕像沿用本页列出的 Three D Scans 造型替身。遗迹版概括现存遗构与部分后世改建。</p>
+<h2>万神殿的复原依据</h2>
+<p>圆厅的壁龛、地面排水口和后期改建参照<a href="https://direzionemuseiroma.cultura.gov.it/pantheon/cenni-storici/">意大利文化部的建筑史说明</a>。门廊柱位与收分参照<a href="https://www.mpiwg-berlin.mpg.de/project/pantheon">马克斯·普朗克科学史研究所的研究</a>。古代前庭、山花铜饰、屋面色泽与雕像位置为推定。现存版保留了教堂的主要空间，简化了祭坛、墓葬和礼拜堂陈设。</p>
+<p>细节参照<a href="https://commons.wikimedia.org/wiki/File:Rome_Pantheon_porch_column_capitals.jpg">门廊柱头</a>、<a href="https://commons.wikimedia.org/wiki/File:Above_main_altar,_Pantheon,_Rome,_Italy.jpg">后殿半穹顶</a>与<a href="https://commons.wikimedia.org/wiki/File:Main_altar_of_the_Pantheon_with_its_candlesticks,_Rome.jpg">主祭坛烛台</a>的照片。圣像用浮雕示意。五组彩石与花岗岩的颜色和法线贴图由项目程序生成。其他表面复用通用材质及<a href="/maps/flavian/sources.json">斗兽场材质库</a>。雕像借用下文列出的 Three D Scans 作品作比例与造型参考。</p>
+<h2>斗兽场的复原依据</h2>
+<p>斗兽场根据<a href="https://the-colosseum.net/wp/en/description/">建筑尺寸与结构</a>、<a href="https://colosseo.it/en/southern-ambulatories/">南侧拱廊</a>、<a href="https://colosseo.it/en/marvels/the-cavea-of-the-colosseum-and-the-belvedere-terrace/">看台</a>和<a href="https://colosseo.it/en/opere/elevators-and-platforms-or-the-machinery-behind-the-show/">地下机械</a>建模。60 台小型升降机参照塞维鲁时期的系统，延续至约公元 320 年为推定。断口与风化位置没有逐块实测。斗兽场专用贴图来自 ambientCG 及 Poly Haven，均为 CC0。<a href="/maps/flavian/sources.json">材质清单</a>。</p>
+<p><a href="https://colosseo.it/opere/le-statue-dell-anfiteatro/">156 尊雕像的数量和分布</a>采自公园的推测。人物是造型替身。扫描来自 Oliver Laric 发起的 <a href="https://threedscans.com/info/">Three D Scans</a>。取材于佛罗伦萨国家考古博物馆的<a href="https://threedscans.com/museo-archeologico-nazionale/athena/">密涅瓦</a>与<a href="https://threedscans.com/museo-archeologico-nazionale/aule/">演说像</a>，以及圣路易斯艺术博物馆所藏 Harriet Hosmer 约 1859 年创作的<a href="https://threedscans.com/saint-louis-art-museum/zenobia-in-chains/">《锁链中的芝诺比娅》</a>。模型经过减面、旋转、缩放和部分补配。不能据此确定斗兽场原有的人物身份、材质或姿势。</p>
+<h2>建筑资料选读</h2>
+<p><a href="https://colosseo.it/en/area/the-colosseum/">罗马斗兽场考古公园</a> · <a href="https://smarthistory.org/the-pantheon/">万神殿</a> · <a href="https://www.turismoroma.it/en/places/baths-caracalla">卡拉卡拉浴场</a> · <a href="https://www.turismoroma.it/en/node/1071">哈德良陵墓</a> · <a href="https://villa-adriana.net/edifici-dettaglio.aspx?d=CANOPO+-+51&amp;id=74&amp;idCat=140&amp;l=EN">卡诺普斯</a> · <a href="https://ostia-antica.org/regio2/7/7-2.htm">古奥斯提亚剧场</a></p>
+</article>
+</html>

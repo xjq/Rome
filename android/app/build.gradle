@@ -1,0 +1,35 @@
+plugins {
+  id 'com.android.application'
+}
+
+android {
+  namespace 'com.roma320.app'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.roma320.app'
+    minSdk 29
+    targetSdk 32
+    versionCode 1
+    versionName '0.1.0'
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+    debug {
+      minifyEnabled false
+    }
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  androidResources {
+    noCompress 'glb', 'hdr', 'jpg', 'jpeg', 'png', 'webp', 'json', 'js', 'css', 'svg', 'geojson', 'wasm', 'bin', 'txt'
+  }
+  packaging {
+    jniLibs {
+      useLegacyPackaging true
+    }
+  }
+}

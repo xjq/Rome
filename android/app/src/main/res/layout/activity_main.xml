@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#191C1B"
+  android:gravity="center"
+  android:orientation="vertical"
+  android:padding="36dp">
+  <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="ROMA"
+    android:textColor="#FFE1A0"
+    android:textSize="42sp"
+    android:letterSpacing="0.18" />
+  <TextView
+    android:id="@+id/status"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="18dp"
+    android:gravity="center"
+    android:text="正在启动本地罗马城"
+    android:textColor="#FFFDF5"
+    android:textSize="20sp" />
+  <Button
+    android:id="@+id/open"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="28dp"
+    android:enabled="false"
+    android:text="在 Quest 浏览器中打开" />
+</LinearLayout>
